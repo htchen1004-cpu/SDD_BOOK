@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="為女性而設的閱讀空間，讀經典、談生活，也探索更多可能。">
+  <title>她讀・女性閱讀聚會</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5f0;
+      --paper-deep: #efede6;
+      --ink: #20231f;
+      --muted: #65685f;
+      --green: #526553;
+      --green-dark: #354638;
+      --line: #d9d8cf;
+      --accent: #bd795f;
+      --serif: "Iowan Old Style", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --content: 1120px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body,
+    button,
+    input,
+    textarea {
+      font-family: var(--sans);
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 20;
+      top: 12px;
+      left: 12px;
+      padding: 8px 14px;
+      transform: translateY(-160%);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgb(32 35 31 / 9%);
+      background: rgb(247 245 240 / 94%);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      display: flex;
+      width: min(var(--content), calc(100% - 48px));
+      min-height: 76px;
+      margin: 0 auto;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid var(--green);
+      border-radius: 50%;
+      color: var(--green);
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .site-nav a {
+      transition: color .2s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--green-dark);
+    }
+
+    .site-nav .nav-join {
+      padding: 9px 18px;
+      border: 1px solid var(--green);
+      border-radius: 2px;
+      color: var(--green-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 1px;
+      margin: 5px 0;
+      background: var(--ink);
+    }
+
+    .container {
+      width: min(var(--content), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      max-width: 660px;
+      margin: 0 0 48px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 500;
+      letter-spacing: .04em;
+      line-height: 1.35;
+    }
+
+    .section-heading p:last-child {
+      margin: 18px 0 0;
+      color: var(--muted);
+    }
+
+    /* CSS:HERO-START */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse at 82% 43%, rgb(200 195 177 / 35%) 0, transparent 37%),
+        linear-gradient(110deg, var(--paper) 0%, var(--paper) 58%, #eeece4 100%);
+    }
+
+    .hero::after {
+      position: absolute;
+      top: 11%;
+      right: max(4%, calc((100vw - var(--content)) / 2));
+      width: min(34vw, 390px);
+      aspect-ratio: 4 / 5;
+      border: 1px solid rgb(82 101 83 / 27%);
+      border-radius: 48% 48% 2px 2px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(var(--content), calc(100% - 48px));
+      margin: 0 auto;
+      padding: 88px 0 110px;
+    }
+
+    .hero-copy {
+      max-width: 660px;
+    }
+
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 27px;
+      color: var(--green);
+      font-size: 13px;
+      letter-spacing: .16em;
+    }
+
+    .hero-kicker::before {
+      width: 38px;
+      height: 1px;
+      background: var(--green);
+      content: "";
+    }
+
+    .hero h1 {
+      max-width: 650px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(46px, 7.3vw, 82px);
+      font-weight: 500;
+      letter-spacing: .055em;
+      line-height: 1.3;
+    }
+
+    .hero-description {
+      max-width: 460px;
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+      letter-spacing: .04em;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 38px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 24px;
+      border: 1px solid var(--green-dark);
+      border-radius: 2px;
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 14px;
+      letter-spacing: .08em;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: var(--green);
+    }
+
+    .button-arrow {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .hero-note {
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 14px;
+      letter-spacing: .08em;
+    }
+
+    .hero-index {
+      position: absolute;
+      right: 0;
+      bottom: 45px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: .18em;
+    }
+
+    /* CSS:HERO-END */
+
+    /* CSS:ABOUT-START */
+    .about-section {
+      padding: 112px 0 120px;
+      background: #fffefa;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 12%;
+      align-items: start;
+    }
+
+    .about-aside {
+      position: relative;
+      min-height: 330px;
+      padding: 36px;
+      background: var(--paper-deep);
+    }
+
+    .about-aside::before,
+    .about-aside::after {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-color: rgb(82 101 83 / 48%);
+      border-style: solid;
+      content: "";
+    }
+
+    .about-aside::before {
+      top: 18px;
+      left: 18px;
+      border-width: 1px 0 0 1px;
+    }
+
+    .about-aside::after {
+      right: 18px;
+      bottom: 18px;
+      border-width: 0 1px 1px 0;
+    }
+
+    .about-quote {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 76%;
+      transform: translate(-50%, -50%);
+      color: var(--green-dark);
+      font-family: var(--serif);
+      font-size: clamp(22px, 2.6vw, 31px);
+      letter-spacing: .09em;
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    .about-copy h2 {
+      margin: 0 0 20px;
+      font-family: var(--serif);
+      font-size: clamp(30px, 3.5vw, 42px);
+      font-weight: 500;
+      letter-spacing: .04em;
+      line-height: 1.45;
+    }
+
+    .about-copy p {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .draft-note {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 9px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .04em;
+    }
+
+    /* CSS:ABOUT-END */
+
+    /* CSS:SKILLS-START */
+    .skills-section {
+      padding: 112px 0 120px;
+    }
+
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+    }
+
+    .skill-item {
+      min-height: 230px;
+      padding: 28px 28px 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .skill-number {
+      display: block;
+      margin-bottom: 26px;
+      color: var(--accent);
+      font-family: var(--serif);
+      font-size: 15px;
+      letter-spacing: .1em;
+    }
+
+    .skill-item h3 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: .04em;
+    }
+
+    .skill-item p {
+      max-width: 290px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section-footnote {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* CSS:SKILLS-END */
+
+    /* CSS:PROJECTS-START */
+    .projects-section {
+      padding: 112px 0 120px;
+      background: var(--paper-deep);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      display: flex;
+      min-height: 390px;
+      flex-direction: column;
+      padding: 28px;
+      border: 1px solid #d6d4ca;
+      background: var(--paper);
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--green);
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+
+    .project-card h3 {
+      margin: 48px 0 8px;
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      line-height: 1.5;
+    }
+
+    .project-author {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .project-divider {
+      width: 34px;
+      height: 1px;
+      margin: 24px 0;
+      background: var(--accent);
+    }
+
+    .project-summary {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .project-detail {
+      margin-top: 12px;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .project-detail[hidden] {
+      display: none;
+    }
+
+    .project-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 14px 0 0;
+      border: 0;
+      background: transparent;
+      color: var(--green-dark);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .project-toggle:hover {
+      color: var(--accent);
+    }
+
+    .project-toggle .toggle-mark {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* CSS:PROJECTS-END */
+
+    /* CSS:CONTACT-START */
+    .contact-section {
+      padding: 112px 0 120px;
+      background: #fffefa;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 12%;
+    }
+
+    .contact-intro h2 {
+      margin: 0 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 500;
+      letter-spacing: .04em;
+      line-height: 1.45;
+    }
+
+    .contact-intro>p:not(.eyebrow) {
+      color: var(--muted);
+    }
+
+    .contact-aside {
+      margin-top: 38px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px 18px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-field-wide {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .required-mark {
+      color: var(--accent);
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      outline: none;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 14px;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px rgb(82 101 83 / 12%);
+    }
+
+    .form-field textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-submit-row {
+      display: flex;
+      grid-column: 1 / -1;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .form-status {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .form-status[data-state="error"] {
+      color: #9c3e32;
+    }
+
+    .form-status[data-state="info"] {
+      color: var(--green-dark);
+    }
+
+    /* CSS:CONTACT-END */
+
+    /* CSS:FOOTER-START */
+    .site-footer {
+      padding: 30px 0;
+      background: var(--green-dark);
+      color: #f7f5f0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 17px;
+      letter-spacing: .08em;
+    }
+
+    .footer-copy {
+      margin: 0;
+      color: rgb(247 245 240 / 72%);
+      font-size: 12px;
+    }
+
+    .back-to-top {
+      position: fixed;
+      z-index: 8;
+      right: 24px;
+      bottom: 24px;
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid var(--green-dark);
+      background: var(--paper);
+      color: var(--green-dark);
+      font-size: 19px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .2s ease, transform .2s ease;
+      cursor: pointer;
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* CSS:FOOTER-END */
+
+    @media (max-width: 760px) {
+      html {
+        scroll-padding-top: 72px;
+      }
+
+      .header-inner,
+      .container,
+      .hero-inner {
+        width: min(100% - 36px, var(--content));
+      }
+
+      .header-inner {
+        min-height: 66px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .site-nav {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 18px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+
+      .site-nav.is-open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .site-nav a {
+        padding: 12px 4px;
+      }
+
+      .site-nav .nav-join {
+        margin-top: 8px;
+        padding: 9px 12px;
+        text-align: center;
+      }
+
+      .hero {
+        min-height: 590px;
+      }
+
+      .hero::after {
+        top: 13%;
+        right: -14%;
+        width: 60vw;
+        opacity: .7;
+      }
+
+      .hero-inner {
+        padding: 82px 0 105px;
+      }
+
+      .hero h1 {
+        max-width: 520px;
+        font-size: clamp(43px, 12vw, 66px);
+      }
+
+      .hero-description {
+        max-width: 400px;
+        font-size: 15px;
+      }
+
+      .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .hero-index {
+        bottom: 28px;
+      }
+
+      .about-section,
+      .skills-section,
+      .projects-section,
+      .contact-section {
+        padding: 78px 0 84px;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 42px;
+      }
+
+      .about-aside {
+        min-height: 260px;
+        order: 2;
+      }
+
+      .skills-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .skill-item {
+        min-height: 205px;
+        padding-right: 18px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        min-height: 340px;
+      }
+
+      .section-heading {
+        margin-bottom: 34px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand {
+        font-size: 19px;
+      }
+
+      .hero {
+        min-height: 560px;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .skills-list {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-item {
+        min-height: auto;
+        padding: 22px 0 26px;
+      }
+
+      .skill-number {
+        margin-bottom: 13px;
+      }
+
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+
+      .form-field-wide,
+      .form-submit-row {
+        grid-column: auto;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .back-to-top {
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="她讀，回到首頁">
+        <span class="brand-mark" aria-hidden="true">她</span>
+        <span>她讀</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="開啟導覽選單" aria-expanded="false"
+        aria-controls="primary-navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="主要導覽">
+        <a href="#about">關於我們</a>
+        <a href="#skills">閱讀方向</a>
+        <a href="#projects">閱讀分享</a>
+        <a class="nav-join" href="#contact">加入讀書會</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION:HERO-START -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <p class="hero-kicker">A WOMEN'S READING CIRCLE</p>
+        <div class="hero-copy">
+          <h1 id="hero-title">讓閱讀，成為<br>思想的日常</h1>
+          <p class="hero-description">為女性而設的閱讀空間，讀經典、談生活，也探索更多可能。</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">了解並加入 <span class="button-arrow" aria-hidden="true">→</span></a>
+            <span class="hero-note">一頁一頁，讀出自己的方向</span>
+          </div>
+        </div>
+        <span class="hero-index">閱讀・思考・同行 &nbsp; / &nbsp; 01</span>
+      </div>
+    </section>
+    <!-- SECTION:HERO-END -->
+
+    <!-- SECTION:ABOUT-START -->
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-aside" aria-hidden="true">
+          <p class="about-quote">留一段時間，<br>聽見文字以外的自己。</p>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">ABOUT THE CIRCLE</p>
+          <h2 id="about-title">讓閱讀成為<br>彼此照見的開始</h2>
+          <p>這裡是一個為女性而設的閱讀與交流空間。我們相信，閱讀不只是吸收知識，也能讓不同經驗彼此相遇，為日常打開新的理解。</p>
+          <p>透過共讀與對話，我們練習傾聽、表達，也慢慢找到與自己、與世界相處的更多可能。</p>
+          <span class="draft-note">理念文案草稿，可依讀書會實際緣由調整</span>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION:ABOUT-END -->
+
+    <!-- SECTION:SKILLS-START -->
+    <section class="skills-section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">OUR READING PRACTICE</p>
+          <h2 id="skills-title">讓每一次共讀，<br>都帶來新的提問</h2>
+          <p>從個人閱讀出發，在分享與討論中拓展視野，讓想法慢慢落回生活。</p>
+        </div>
+        <div class="skills-list">
+          <article class="skill-item">
+            <span class="skill-number">01 / 共讀</span>
+            <h3>建立穩定閱讀習慣</h3>
+            <p>以固定節奏相約閱讀，讓書頁成為日常裡安靜而持續的陪伴。</p>
+          </article>
+          <article class="skill-item">
+            <span class="skill-number">02 / 視野</span>
+            <h3>拓展女性與多元觀點</h3>
+            <p>閱讀不同作者與生命故事，練習從多個角度理解世界。</p>
+          </article>
+          <article class="skill-item">
+            <span class="skill-number">03 / 對話</span>
+            <h3>練習思考與表達</h3>
+            <p>分享自己的閱讀線索，也以好奇與尊重聆聽彼此的觀點。</p>
+          </article>
+          <article class="skill-item">
+            <span class="skill-number">04 / 連結</span>
+            <h3>把閱讀帶回生活</h3>
+            <p>從書中提問，連結日常經驗，尋找可以實踐的小小改變。</p>
+          </article>
+          <article class="skill-item">
+            <span class="skill-number">05 / 同行</span>
+            <h3>形成支持型社群</h3>
+            <p>打造平等、友善的交流空間，讓不同階段的女性都能自在參與。</p>
+          </article>
+        </div>
+        <p class="section-footnote">以上為依讀書會定位整理的目標草案，可再按實際活動調整。</p>
+      </div>
+    </section>
+    <!-- SECTION:SKILLS-END -->
+
+    <!-- SECTION:PROJECTS-START -->
+    <section class="projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">FROM OUR BOOKSHELF</p>
+          <h2 id="projects-title">一本書，許多種回聲</h2>
+          <p>每一次分享，都是從個人閱讀出發的真實對話。以下為版面示例，請以成員實際書單與心得替換。</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-meta"><span>示例分享 01</span><span>共讀筆記</span></div>
+            <h3>《自己的房間》</h3>
+            <p class="project-author">成員分享・示例內容</p>
+            <span class="project-divider" aria-hidden="true"></span>
+            <p class="project-summary">讀書不只是興趣，也關乎我們如何爭取時間、空間與發聲的可能。</p>
+            <p class="project-detail" hidden>延伸提問：在自己的生活裡，我們如何為思考與創作留下一個位置？此心得為版面示例，請替換為成員原創分享。</p>
+            <button class="project-toggle" type="button" aria-expanded="false">
+              <span class="toggle-label">展開心得</span><span class="toggle-mark" aria-hidden="true">＋</span>
+            </button>
+          </article>
+          <article class="project-card">
+            <div class="project-meta"><span>示例分享 02</span><span>共讀筆記</span></div>
+            <h3>《也許你該找人聊聊》</h3>
+            <p class="project-author">成員分享・示例內容</p>
+            <span class="project-divider" aria-hidden="true"></span>
+            <p class="project-summary">聆聽不同生命故事，讓我們重新理解脆弱、選擇與改變。</p>
+            <p class="project-detail" hidden>延伸提問：當我們願意說出困惑，關係與理解會如何改變？此心得為版面示例，請替換為成員原創分享。</p>
+            <button class="project-toggle" type="button" aria-expanded="false">
+              <span class="toggle-label">展開心得</span><span class="toggle-mark" aria-hidden="true">＋</span>
+            </button>
+          </article>
+          <article class="project-card">
+            <div class="project-meta"><span>示例分享 03</span><span>共讀筆記</span></div>
+            <h3>《厭女》</h3>
+            <p class="project-author">成員分享・示例內容</p>
+            <span class="project-divider" aria-hidden="true"></span>
+            <p class="project-summary">從日常語言與文化線索出發，看見習以為常的觀念如何形塑生活。</p>
+            <p class="project-detail" hidden>延伸提問：閱讀之後，我們會如何重新看待日常裡的性別經驗？此心得為版面示例，請替換為成員原創分享。</p>
+            <button class="project-toggle" type="button" aria-expanded="false">
+              <span class="toggle-label">展開心得</span><span class="toggle-mark" aria-hidden="true">＋</span>
+            </button>
+          </article>
+        </div>
+        <p class="section-footnote">書名與內容為示例展示，正式公開前請確認書籍資訊及分享者授權。</p>
+      </div>
+    </section>
+    <!-- SECTION:PROJECTS-END -->
+
+    <!-- SECTION:CONTACT-START -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-intro">
+          <p class="eyebrow">JOIN THE CIRCLE</p>
+          <h2 id="contact-title">想一起讀一本書嗎？</h2>
+          <p>留下你的聯絡方式與閱讀興趣，讓我們知道你想參與。期待在書頁之間與你相遇。</p>
+          <div class="contact-aside">
+            <strong>關於資料使用</strong><br>
+            目前此頁為靜態展示，不會傳送或儲存表單內容。正式上線前請接上安全的表單服務，並補上實際聯絡資訊與隱私說明。
+          </div>
+        </div>
+        <form class="contact-form" novalidate>
+          <div class="form-field">
+            <label for="member-name">稱呼 <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="member-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="member-email">電子郵件 <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="member-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="form-field form-field-wide">
+            <label for="member-interest">感興趣的閱讀主題</label>
+            <input id="member-interest" name="interest" type="text" placeholder="例如：文學、性別、心理與生活">
+          </div>
+          <div class="form-field form-field-wide">
+            <label for="member-message">想對我們說的話</label>
+            <textarea id="member-message" name="message" placeholder="分享你期待的共讀方式或其他想法"></textarea>
+          </div>
+          <div class="form-submit-row">
+            <button class="button form-submit" type="submit">送出意願 <span class="button-arrow"
+                aria-hidden="true">→</span></button>
+            <p class="form-status" role="status" aria-live="polite">必填欄位：稱呼、電子郵件。此表單目前不會傳送資料。</p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <!-- SECTION:CONTACT-END -->
+  </main>
+
+  <!-- SECTION:FOOTER-START -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">她讀・女性閱讀聚會</span>
+      <p class="footer-copy">以閱讀相遇，以對話同行。</p>
+    </div>
+  </footer>
+  <button class="back-to-top" type="button" aria-label="回到頁面頂端">↑</button>
+  <!-- SECTION:FOOTER-END -->
+
+  <script>
+    /* JS:HERO-START */
+    const menuToggle = document.querySelector(".menu-toggle");
+    const siteNav = document.querySelector(".site-nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "開啟導覽選單" : "關閉導覽選單");
+      siteNav.classList.toggle("is-open", !isOpen);
+    });
+
+    siteNav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "開啟導覽選單");
+        siteNav.classList.remove("is-open");
+      }
+    });
+    /* JS:HERO-END */
+
+    /* JS:ABOUT-START */
+    /* Reserved for future About section interactions. */
+    /* JS:ABOUT-END */
+
+    /* JS:SKILLS-START */
+    /* Reserved for future Skills section interactions. */
+    /* JS:SKILLS-END */
+
+    /* JS:PROJECTS-START */
+    document.querySelectorAll(".project-toggle").forEach((toggle) => {
+      toggle.addEventListener("click", () => {
+        const detail = toggle.previousElementSibling;
+        const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!isExpanded));
+        detail.hidden = isExpanded;
+        toggle.querySelector(".toggle-label").textContent = isExpanded ? "展開心得" : "收合心得";
+        toggle.querySelector(".toggle-mark").textContent = isExpanded ? "＋" : "－";
+      });
+    });
+    /* JS:PROJECTS-END */
+
+    /* JS:CONTACT-START */
+    const contactForm = document.querySelector(".contact-form");
+    const formStatus = document.querySelector(".form-status");
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      formStatus.dataset.state = "";
+
+      if (!contactForm.checkValidity()) {
+        formStatus.textContent = "請檢查必填欄位，並確認電子郵件格式正確。";
+        formStatus.dataset.state = "error";
+        contactForm.reportValidity();
+        return;
+      }
+
+      formStatus.textContent = "資料格式檢查完成，但此頁尚未連接寄送服務，因此資料並未送出或儲存。";
+      formStatus.dataset.state = "info";
+    });
+    /* JS:CONTACT-END */
+
+    /* JS:FOOTER-START */
+    const backToTop = document.querySelector(".back-to-top");
+
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("is-visible", window.scrollY > 420);
+    }, { passive: true });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    /* JS:FOOTER-END */
+  </script>
+</body>
+
+</html>
